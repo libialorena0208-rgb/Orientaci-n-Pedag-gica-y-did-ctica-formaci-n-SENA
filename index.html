@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Aprendizaje: Servicio al Cliente - SENA</title>
+    <!-- Tailwind CSS para diseño moderno y responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para elementos visuales -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --sena-green: #39A900;
+            --sena-blue: #00324D;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .sena-gradient {
+            background: linear-gradient(135deg, var(--sena-blue) 0%, #005682 100%);
+        }
+
+        .step-content {
+            display: none; /* Control de navegación SPA */
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Accesibilidad: Foco claro */
+        *:focus {
+            outline: 3px solid var(--sena-green);
+            outline-offset: 2px;
+        }
+
+        .badge-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(57, 169, 0, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(57, 169, 0, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(57, 169, 0, 0); }
+        }
+
+        /* Video responsive container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 0.75rem;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+        }
+
+        /* Image hover effect for better legibility of concepts */
+        .img-zoom {
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+        .img-zoom:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Barra de Progreso -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-[#39A900] rounded-full flex items-center justify-center text-white font-bold text-xl">S</div>
+                <h1 class="font-bold text-sm md:text-lg text-[#00324D]">Servicio al Cliente <span class="text-slate-400 font-normal">| SENA</span></h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Progreso</p>
+                    <p id="progress-text" class="text-sm font-bold text-[#39A900]">0%</p>
+                </div>
+                <div class="w-24 md:w-48 bg-slate-200 h-2 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-[#39A900] h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 mb-24">
+
+        <!-- MICRO 1: EL RETO -->
+        <section id="step-1" class="step-content active">
+            <div class="text-center mb-8">
+                <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Micro 1: El Reto</span>
+                <h2 class="text-3xl font-bold mt-4 text-[#00324D]">¿Perdemos al cliente por 10 segundos?</h2>
+            </div>
+
+            <div class="bg-white border-l-8 border-orange-500 rounded-xl shadow-xl p-6 md:p-10 mb-8">
+                <div class="flex items-start gap-4">
+                    <div class="bg-orange-100 p-3 rounded-lg text-orange-600">
+                        <i data-lucide="alert-circle" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Desafío del Día: El Escenario Real</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Un cliente llega visiblemente molesto porque su trámite no ha sido procesado tras 5 días de espera. Tienes exactamente <strong>30 segundos</strong> para aplicar el protocolo correcto.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="goToStep(2)" class="w-full bg-[#00324D] hover:bg-[#004a73] text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 group">
+                Aceptar el Reto y Aprender
+                <i data-lucide="chevron-right" class="group-hover:translate-x-1 transition-transform"></i>
+            </button>
+        </section>
+
+        <!-- MICRO 2: EL CONTENIDO -->
+        <section id="step-2" class="step-content">
+            <div class="text-center mb-8">
+                <span class="bg-[#39A900]/10 text-[#39A900] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Micro 2: El Contenido</span>
+                <h2 class="text-3xl font-bold mt-4 text-[#00324D]">Fundamentos del Servicio Superior</h2>
+            </div>
+
+            <!-- Recurso Audiovisual -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden mb-8">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center gap-2">
+                    <i data-lucide="play-circle" class="text-[#39A900]"></i>
+                    <span class="font-bold text-sm text-[#00324D]">Video: Atención al Ciudadano</span>
+                </div>
+                <div class="p-6">
+                    <div class="video-container shadow-inner bg-black">
+                        <video controls aria-label="Video sobre atención al ciudadano">
+                            <source src="Video/VIDEO ATENCION AL CIUDADANO.mp4" type="video/mp4">
+                            Tu navegador no soporta la reproducción de video.
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acordeón con Imágenes Solicitadas (Segmentación de la Teoría Técnica) -->
+            <div class="space-y-4 mb-8">
+                <!-- Ítem 1: Momentos de Verdad con Mapa Conceptual -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <button onclick="toggleAccordion(1)" class="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold flex items-center gap-3">
+                            <span class="bg-slate-100 w-8 h-8 rounded-full flex items-center justify-center text-xs">01</span>
+                            Momentos de Verdad
+                        </span>
+                        <i id="icon-1" data-lucide="plus" class="w-5 h-5 text-slate-400"></i>
+                    </button>
+                    <div id="content-1" class="hidden p-5 border-t border-slate-100 bg-slate-50/30">
+                        <p class="text-slate-600 text-sm mb-4">Cualquier episodio en el que el cliente entra en contacto con la organización. Analiza el siguiente esquema:</p>
+                        
+                        <!-- Imagen 1 integrada -->
+                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+                            <img 
+                                src="Imagenes/Imagen1_Mapa conceptual.png" 
+                                alt="Mapa Conceptual de Momentos de Verdad" 
+                                class="w-full h-auto rounded img-zoom"
+                                onerror="this.parentElement.innerHTML='<div class=\'p-4 text-center text-xs text-slate-400\'>[Imagen: Mapa Conceptual de Momentos de Verdad]</div>'"
+                            >
+                        </div>
+                        <p class="mt-3 text-[10px] text-center text-slate-400 uppercase font-bold tracking-tighter">Imagen 1: Mapa Conceptual de la temática</p>
+                    </div>
+                </div>
+
+                <!-- Ítem 2: Triángulo del Servicio con Imagen 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <button onclick="toggleAccordion(2)" class="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors">
+                        <span class="font-bold flex items-center gap-3">
+                            <span class="bg-slate-100 w-8 h-8 rounded-full flex items-center justify-center text-xs">02</span>
+                            Triángulo del Servicio
+                        </span>
+                        <i id="icon-2" data-lucide="plus" class="w-5 h-5 text-slate-400"></i>
+                    </button>
+                    <div id="content-2" class="hidden p-5 border-t border-slate-100 bg-slate-50/30">
+                        <p class="text-slate-600 text-sm mb-4">Centrado en el cliente, conecta de forma dinámica e interdependiente la Estrategia, los Sistemas y la Gente (Talento Humano). Observa su estructura técnica:</p>
+                        
+                        <!-- Imagen 2 integrada -->
+                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+                            <img 
+                                src="Imagenes/Imagen2.png" 
+                                alt="Esquema del Triángulo del Servicio" 
+                                class="w-full h-auto rounded img-zoom"
+                                onerror="this.parentElement.innerHTML='<div class=\'p-4 text-center text-xs text-slate-400\'>[Imagen: Esquema del Triángulo del Servicio]</div>'"
+                            >
+                        </div>
+                        <p class="mt-3 text-[10px] text-center text-slate-400 uppercase font-bold tracking-tighter">Imagen 2: El Triángulo del Servicio</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPONENTE DE EVALUACIÓN FORMATIVA (AUTOMATIZADO) -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden mb-8 p-6">
+                <h3 class="text-xl font-bold text-[#00324D] mb-2 flex items-center gap-2">
+                    <i data-lucide="clipboard-check" class="text-[#39A900]"></i>
+                    Autoevaluación Formativa
+                </h3>
+                <p class="text-slate-600 text-sm mb-6">
+                    Responde estas preguntas basadas en los contenidos teóricos abordados para validar tu asimilación antes de iniciar la simulación práctica.
+                </p>
+
+                <!-- Área Dinámica de Accesibilidad: Región Viva ARIA -->
+                <div id="micro2-live-status" role="status" aria-live="polite" class="mb-4 p-4 rounded-xl text-sm font-semibold hidden transition-all duration-300">
+                    <!-- Informa el avance al aprendiz de manera visual y de voz sin interrumpir su enfoque de pantalla -->
+                </div>
+
+                <form id="micro2-form" onsubmit="event.preventDefault(); evaluateMicro2();" class="space-y-6">
+                    <!-- Pregunta 1 -->
+                    <fieldset class="border border-slate-100 p-4 rounded-xl bg-slate-50/50">
+                        <legend class="text-sm font-bold text-[#00324D] px-2 mb-3">1. Según el Triángulo de Servicio técnico estudiado, ¿quién se encuentra en el centro de todas las estrategias y procesos?</legend>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-2 rounded hover:bg-white cursor-pointer text-sm">
+                                <input type="radio" name="m2q1" value="incorrecta" class="w-4 h-4 accent-[#39A900]" required>
+                                La gerencia corporativa de operaciones
+                            </label>
+                            <label class="flex items-center gap-3 p-2 rounded hover:bg-white cursor-pointer text-sm">
+                                <input type="radio" name="m2q1" value="correcta" class="w-4 h-4 accent-[#39A900]">
+                                El Cliente o Ciudadano
+                            </label>
+                            <label class="flex items-center gap-3 p-2 rounded hover:bg-white cursor-pointer text-sm">
+                                <input type="radio" name="m2q1" value="incorrecta2" class="w-4 h-4 accent-[#39A900]">
+                                El área de sistemas exclusivamente
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Pregunta 2 -->
+                    <fieldset class="border border-slate-100 p-4 rounded-xl bg-slate-50/50">
+                        <legend class="text-sm font-bold text-[#00324D] px-2 mb-3">2. Tomando de base el Mapa Conceptual, ¿qué constituye esencialmente un "Momento de Verdad"?</legend>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-2 rounded hover:bg-white cursor-pointer text-sm">
+                                <input type="radio" name="m2q2" value="correcta" class="w-4 h-4 accent-[#39A900]" required>
+                                Cualquier instante de interacción donde el cliente valora y percibe el servicio prestado
+                            </label>
+                            <label class="flex items-center gap-3 p-2 rounded hover:bg-white cursor-pointer text-sm">
+                                <input type="radio" name="m2q2" value="incorrecta" class="w-4 h-4 accent-[#39A900]">
+                                Un proceso netamente interno donde no hay comunicación directa con el usuario externo
+                            </label>
+                            <label class="flex items-center gap-3 p-2 rounded hover:bg-white cursor-pointer text-sm">
+                                <input type="radio" name="m2q2" value="incorrecta2" class="w-4 h-4 accent-[#39A900]">
+                                Una reunión final de evaluación anual de desempeño de la empresa
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="w-full bg-[#39A900] hover:bg-[#2e8a00] text-white font-bold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> Enviar Respuestas
+                    </button>
+                </form>
+
+                <!-- Panel de Retroalimentación Diferida -->
+                <div id="micro2-deferred-feedback" class="mt-6 p-5 border border-slate-200 rounded-xl bg-slate-50 hidden transition-all duration-500">
+                    <h4 class="font-bold text-[#00324D] mb-3 flex items-center gap-2 text-base">
+                        <i data-lucide="info" class="text-blue-500"></i>
+                        Resultados y Retroalimentación Diferida
+                    </h4>
+                    <div id="deferred-text" class="text-sm text-slate-600 space-y-3">
+                        <!-- Generado dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="goToStep(1)" class="flex-1 border border-slate-200 hover:bg-slate-100 font-bold py-4 rounded-xl transition-all">Volver</button>
+                <button onclick="goToStep(3)" class="flex-[2] bg-[#00324D] hover:bg-[#004a73] text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">Ir a la Práctica</button>
+            </div>
+        </section>
+
+        <!-- MICRO 3: LA APLICACIÓN -->
+        <section id="step-3" class="step-content">
+            <div class="text-center mb-8">
+                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Micro 3: La Aplicación</span>
+                <h2 class="text-3xl font-bold mt-4 text-[#00324D]">Entrenador de Situaciones</h2>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-100">
+                <div class="mb-6 p-4 bg-slate-800 text-white rounded-lg font-mono text-sm">
+                    <span class="text-emerald-400">CLIENTE:</span> "Llevo 5 días esperando y nadie me da razón de mi crédito. ¡Es una falta de respeto!"
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="checkPractice(false, this)" class="w-full p-4 border-2 border-slate-100 rounded-xl hover:border-[#39A900] transition-all text-left">
+                        "Señor, debe esperar, no soy yo quien maneja esos tiempos."
+                    </button>
+                    <button onclick="checkPractice(true, this)" class="w-full p-4 border-2 border-slate-100 rounded-xl hover:border-[#39A900] transition-all text-left">
+                        "Comprendo su malestar. Permítame su número de documento para verificar el estado de inmediato."
+                    </button>
+                </div>
+                <div id="practice-feedback" class="mt-6 hidden"></div>
+            </div>
+
+            <div class="mt-8 flex gap-4">
+                <button onclick="goToStep(2)" class="flex-1 border border-slate-200 hover:bg-slate-100 font-bold py-4 rounded-xl transition-all">Teoría</button>
+                <button id="btn-next-step" disabled onclick="goToStep(4)" class="flex-[2] bg-slate-200 text-slate-400 cursor-not-allowed font-bold py-4 rounded-xl transition-all">
+                    Superar Evaluación
+                </button>
+            </div>
+        </section>
+
+        <!-- MICRO 4: EVALUACIÓN -->
+        <section id="step-4" class="step-content">
+            <div class="text-center mb-8">
+                <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Micro 4: Evaluación Final</span>
+                <h2 class="text-3xl font-bold mt-4 text-[#00324D]">Valida tu Competencia</h2>
+            </div>
+
+            <div id="quiz-container" class="bg-white p-8 rounded-2xl shadow-xl border border-slate-100 text-center">
+                <h4 class="font-bold text-lg mb-6">¿El Mapa Conceptual mostrado en la teoría indica que los Momentos de Verdad son estáticos o dinámicos?</h4>
+                <div class="grid gap-3 max-w-md mx-auto">
+                    <label class="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-slate-50">
+                        <input type="radio" name="q1" value="a" class="w-4 h-4 accent-[#39A900]"> Estáticos
+                    </label>
+                    <label class="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-slate-50">
+                        <input type="radio" name="q1" value="b" class="w-4 h-4 accent-[#39A900]"> Dinámicos y centrados en el Ciclo
+                    </label>
+                </div>
+                <button id="btn-quiz" onclick="finishQuiz()" class="w-full mt-8 bg-[#39A900] text-white font-bold py-4 rounded-xl shadow-lg">Finalizar Evaluación</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Insignia -->
+    <div id="modal-badge" class="fixed inset-0 z-[60] bg-slate-900/80 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center">
+            <div class="w-20 h-20 bg-[#39A900] rounded-full mx-auto mb-4 flex items-center justify-center text-white badge-pulse">
+                <i data-lucide="award" class="w-10 h-10"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-[#00324D] mb-2">¡Misión Cumplida!</h3>
+            <p class="text-slate-600 mb-6 text-sm">Has dominado los conceptos de Momentos de Verdad y Servicio al Cliente.</p>
+            <button onclick="location.reload()" class="w-full bg-[#00324D] text-white font-bold py-3 rounded-xl">Cerrar Guía</button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        let currentStep = 1;
+        let score = 0;
+
+        function goToStep(step) {
+            if (currentStep === 2) {
+                const video = document.querySelector('video');
+                if(video) video.pause();
+            }
+
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+            currentStep = step;
+            const percentage = ((currentStep - 1) / 3) * 100;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').innerText = `${Math.round(percentage)}%`;
+            window.scrollTo(0, 0);
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            const isHidden = content.classList.contains('hidden');
+            
+            // Cerrar todos
+            document.querySelectorAll('[id^="content-"]').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id^="icon-"]').forEach(el => el.setAttribute('data-lucide', 'plus'));
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'minus');
+            }
+            lucide.createIcons();
+        }
+
+        function checkPractice(isCorrect, element) {
+            const feedback = document.getElementById('practice-feedback');
+            const nextBtn = document.getElementById('btn-next-step');
+            feedback.classList.remove('hidden');
+            if (isCorrect) {
+                feedback.innerHTML = `<div class="p-4 bg-green-100 text-green-700 rounded-lg text-sm">¡Correcto! Esa es la actitud SENA.</div>`;
+                nextBtn.classList.replace('bg-slate-200', 'bg-emerald-600');
+                nextBtn.classList.replace('text-slate-400', 'text-white');
+                nextBtn.removeAttribute('disabled');
+            } else {
+                feedback.innerHTML = `<div class="p-4 bg-red-100 text-red-700 rounded-lg text-sm">Respuesta incorrecta. Revisa el protocolo de escucha activa.</div>`;
+            }
+        }
+
+        /**
+         * Lógica del Cuestionario de Evaluación Formativa del Micro 2
+         * Implementa retroalimentación diferida y accesibilidad por voz mediante regiones vivas
+         */
+        function evaluateMicro2() {
+            const statusBox = document.getElementById('micro2-live-status');
+            const feedbackPanel = document.getElementById('micro2-deferred-feedback');
+            const feedbackText = document.getElementById('deferred-text');
+            
+            // 1. Obtener valores seleccionados
+            const q1Val = document.querySelector('input[name="m2q1"]:checked')?.value;
+            const q2Val = document.querySelector('input[name="m2q2"]:checked')?.value;
+
+            if(!q1Val || !q2Val) {
+                statusBox.className = "mb-4 p-4 rounded-xl text-sm font-semibold bg-orange-100 text-orange-800";
+                statusBox.innerText = "Por favor responde todas las preguntas del cuestionario.";
+                statusBox.classList.remove('hidden');
+                return;
+            }
+
+            // 2. Enviar y actualizar estado de avance (Anuncio inmediato para lectores de pantalla)
+            statusBox.className = "mb-4 p-4 rounded-xl text-sm font-semibold bg-green-100 text-green-800";
+            statusBox.innerText = "Respuesta enviada correctamente. Se ha generado la retroalimentación diferida al final del bloque.";
+            statusBox.classList.remove('hidden');
+
+            // 3. Generar la retroalimentación diferida según las respuestas dadas
+            let textOutput = "";
+            let correctAnswers = 0;
+
+            if (q1Val === "correcta") {
+                correctAnswers++;
+                textOutput += `<div class="flex items-start gap-2 text-green-700">
+                    <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                    <p><strong>Pregunta 1 (Correcta):</strong> ¡Excelente! Has asimilado con éxito que el <strong>Cliente/Ciudadano</strong> es el núcleo del Triángulo de Servicio.</p>
+                </div>`;
+            } else {
+                textOutput += `<div class="flex items-start gap-2 text-red-700">
+                    <i data-lucide="x-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                    <p><strong>Pregunta 1 (Reforzar):</strong> Te recomendamos desplegar el acordeón de la pestaña <strong>'02 Triángulo del Servicio'</strong> e inspeccionar la Imagen 2. Recuerda que la estrategia, gente y sistemas orbitan siempre en torno al <strong>Cliente</strong>.</p>
+                </div>`;
+            }
+
+            if (q2Val === "correcta") {
+                correctAnswers++;
+                textOutput += `<div class="flex items-start gap-2 text-green-700">
+                    <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                    <p><strong>Pregunta 2 (Correcta):</strong> ¡Muy bien! Un Momento de Verdad define cualquier punto de contacto e interacción clave dentro de la organización.</p>
+                </div>`;
+            } else {
+                textOutput += `<div class="flex items-start gap-2 text-red-700">
+                    <i data-lucide="x-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                    <p><strong>Pregunta 2 (Reforzar):</strong> Te sugerimos abrir la pestaña <strong>'01 Momentos de Verdad'</strong> y analizar minuciosamente la Imagen 1. Los momentos de verdad no ocurren solo en quejas, sino en cada punto del ciclo del servicio.</p>
+                </div>`;
+            }
+
+            // Mensaje motivador general del SENA
+            if(correctAnswers === 2) {
+                textOutput += `<div class="p-3 bg-green-50 rounded-lg text-xs text-green-800 font-medium border border-green-200 mt-4">
+                    <strong>¡Meta de Asimilación Cumplida!</strong> Posees bases teóricas sólidas. Estás listo para resolver problemas del sector productivo.
+                </div>`;
+            } else {
+                textOutput += `<div class="p-3 bg-amber-50 rounded-lg text-xs text-amber-800 font-medium border border-amber-200 mt-4">
+                    <strong>Recomendación pedagógica:</strong> Te aconsejamos tomarte 2 minutos para releer los acordeones antes de avanzar al paso interactivo. ¡El error es una oportunidad de aprendizaje!
+                </div>`;
+            }
+
+            feedbackText.innerHTML = textOutput;
+            feedbackPanel.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function finishQuiz() {
+            const selected = document.querySelector('input[name="q1"]:checked');
+            if (selected && selected.value === 'b') {
+                document.getElementById('modal-badge').classList.replace('hidden', 'flex');
+            } else {
+                alert("Selecciona la respuesta correcta basada en el Mapa Conceptual.");
+            }
+        }
+    </script>
+</body>
+</html>
